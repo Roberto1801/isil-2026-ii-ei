@@ -1,0 +1,7 @@
+{
+  "commits": 7,
+  "uniqueBlobs": 196,
+  "findings": [],
+  "personalEmailInMetadata": true,
+  "scope": "Todos los commits alcanzables por refs; deteccion heuristica, no garantia de ausencia de secretos"
+}

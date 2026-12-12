@@ -1,0 +1,16 @@
+{
+  "files": 205,
+  "findings": [
+    {
+      "file": "inventario-service/database/01_crear_inventario.sql",
+      "rule": "literal-password"
+    },
+    {
+      "file": "pedidos-web-client/README.md",
+      "rule": "literal-password"
+    }
+  ],
+  "rawEvidence": "Excluida de publicacion; no certificada para publicar",
+  "method": "Patrones heuristicos, sin imprimir valores",
+  "review": "Dos coincidencias revisadas: SQLCMD $(INVENTARIO_DB_PASSWORD) y documentación con variables/plantillas; no son contraseñas utilizables. No se certifican los archivos privados excluidos."
+}

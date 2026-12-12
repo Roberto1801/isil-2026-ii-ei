@@ -1,0 +1,263 @@
+MATRIZ INDIVIDUAL - EI NRC 4622
+Atribucion: autor registrado en Git (no mide trabajo humano frente a asistencia).
+No se asignan contribuciones a otras personas sin evidencia.
+
+COMMIT 468834974313cf6bbbfc291cdca18ddf9c9e7ea3
+AUTOR Roberto Inca Villagomez
+CAMBIO chore: base oficial EI saneada (NRC 4622)
+PRUEBAS/EVIDENCIAS Base oficial saneada; sin autoria individual inferida del codigo base.
+ARCHIVOS
+A	.gitignore
+A	CONFIGURACION-LOCAL.md
+A	api-gateway/.gitattributes
+A	api-gateway/.gitignore
+A	api-gateway/.mvn/wrapper/maven-wrapper.properties
+A	api-gateway/HELP.md
+A	api-gateway/mvnw
+A	api-gateway/mvnw.cmd
+A	api-gateway/pom.xml
+A	api-gateway/src/main/java/com/isil/pe/ApiGatewayApplication.java
+A	api-gateway/src/main/resources/application.properties
+A	api-gateway/src/main/resources/application.yml
+A	api-gateway/src/test/java/com/isil/pe/ApiGatewayApplicationTests.java
+A	discovery-server/.gitattributes
+A	discovery-server/.gitignore
+A	discovery-server/.mvn/wrapper/maven-wrapper.properties
+A	discovery-server/HELP.md
+A	discovery-server/mvnw
+A	discovery-server/mvnw.cmd
+A	discovery-server/pom.xml
+A	discovery-server/src/main/java/com/isil/pe/DiscoveryServerApplication.java
+A	discovery-server/src/main/resources/application.properties
+A	discovery-server/src/test/java/com/isil/pe/DiscoveryServerApplicationTests.java
+A	inventario-service/.gitignore
+A	inventario-service/README.md
+A	inventario-service/config/database.example.properties
+A	inventario-service/database/01_crear_inventario.sql
+A	inventario-service/database/02_reset_stock_demo.sql
+A	inventario-service/database/03_agregar_precio_catalogo.sql
+A	inventario-service/docs/CONFIGURACION_EXTERNA_BD.md
+A	inventario-service/docs/GUIA_IMPLEMENTACION_PASO_A_PASO.md
+A	inventario-service/docs/INTEGRACION_CON_SISTEMA_PEDIDOS.md
+A	inventario-service/openapi/inventario-service.yaml
+A	inventario-service/pom.xml
+A	inventario-service/requests/inventario-service.http
+A	inventario-service/src/main/java/pe/edu/isil/inventario/api/ConstraintViolationExceptionMapper.java
+A	inventario-service/src/main/java/pe/edu/isil/inventario/api/InventarioExceptionMapper.java
+A	inventario-service/src/main/java/pe/edu/isil/inventario/api/ProductoResource.java
+A	inventario-service/src/main/java/pe/edu/isil/inventario/api/RestApplication.java
+A	inventario-service/src/main/java/pe/edu/isil/inventario/domain/ProductoInventario.java
+A	inventario-service/src/main/java/pe/edu/isil/inventario/dto/ApiError.java
+A	inventario-service/src/main/java/pe/edu/isil/inventario/dto/ProductoResponse.java
+A	inventario-service/src/main/java/pe/edu/isil/inventario/dto/ReservaStockRequest.java
+A	inventario-service/src/main/java/pe/edu/isil/inventario/dto/ReservaStockResponse.java
+A	inventario-service/src/main/java/pe/edu/isil/inventario/dto/StockResponse.java
+A	inventario-service/src/main/java/pe/edu/isil/inventario/service/InventarioException.java
+A	inventario-service/src/main/java/pe/edu/isil/inventario/service/InventarioService.java
+A	inventario-service/src/main/resources/META-INF/persistence.xml
+A	inventario-service/src/main/resources/diagram/arquitectura_inventario_service.puml
+A	inventario-service/src/main/webapp/WEB-INF/beans.xml
+A	inventario-service/src/main/webapp/index.html
+A	inventario-service/src/test/java/pe/edu/isil/inventario/domain/ProductoInventarioTest.java
+A	pedidos-reportes-service/.gitattributes
+A	pedidos-reportes-service/.gitignore
+A	pedidos-reportes-service/.mvn/wrapper/maven-wrapper.properties
+A	pedidos-reportes-service/HELP.md
+A	pedidos-reportes-service/mvnw
+A	pedidos-reportes-service/mvnw.cmd
+A	pedidos-reportes-service/pom.xml
+A	pedidos-reportes-service/src/main/java/com/isil/edu/pe/pedidos/reportes/PedidosReportesServiceApplication.java
+A	pedidos-reportes-service/src/main/java/com/isil/edu/pe/pedidos/reportes/controller/PedidoApiController.java
+A	pedidos-reportes-service/src/main/java/com/isil/edu/pe/pedidos/reportes/controller/PedidoReporteController.java
+A	pedidos-reportes-service/src/main/java/com/isil/edu/pe/pedidos/reportes/controller/dto/PedidoResponse.java
+A	pedidos-reportes-service/src/main/java/com/isil/edu/pe/pedidos/reportes/controller/dto/ProductoVendidoDto.java
+A	pedidos-reportes-service/src/main/java/com/isil/edu/pe/pedidos/reportes/controller/dto/ResumenPedidosDto.java
+A	pedidos-reportes-service/src/main/java/com/isil/edu/pe/pedidos/reportes/exception/ApiExceptionHandler.java
+A	pedidos-reportes-service/src/main/java/com/isil/edu/pe/pedidos/reportes/exception/PedidoNoEncontradoException.java
+A	pedidos-reportes-service/src/main/java/com/isil/edu/pe/pedidos/reportes/repository/PedidoReporteJdbcRepository.java
+A	pedidos-reportes-service/src/main/java/com/isil/edu/pe/pedidos/reportes/repository/mapper/PedidoRowMapper.java
+A	pedidos-reportes-service/src/main/java/com/isil/edu/pe/pedidos/reportes/repository/projection/ProductoVendidoProjection.java
+A	pedidos-reportes-service/src/main/java/com/isil/edu/pe/pedidos/reportes/repository/projection/ResumenPedidosProjection.java
+A	pedidos-reportes-service/src/main/java/com/isil/edu/pe/pedidos/reportes/service/PedidoReporteService.java
+A	pedidos-reportes-service/src/main/java/com/isil/edu/pe/pedidos/reportes/service/domain/Pedido.java
+A	pedidos-reportes-service/src/main/java/com/isil/edu/pe/pedidos/reportes/service/domain/ProductoVendido.java
+A	pedidos-reportes-service/src/main/java/com/isil/edu/pe/pedidos/reportes/service/domain/ResumenPedidos.java
+A	pedidos-reportes-service/src/main/java/com/isil/edu/pe/pedidos/reportes/service/impl/PedidoReporteServiceImpl.java
+A	pedidos-reportes-service/src/main/resources/application.properties
+A	pedidos-reportes-service/src/test/java/com/isil/edu/pe/pedidos/reportes/PedidosReportesServiceApplicationTests.java
+A	pedidos-service/.gitattributes
+A	pedidos-service/.gitignore
+A	pedidos-service/.mvn/wrapper/maven-wrapper.properties
+A	pedidos-service/HELP.md
+A	pedidos-service/mvnw
+A	pedidos-service/mvnw.cmd
+A	pedidos-service/pom.xml
+A	pedidos-service/src/main/java/com/isil/pe/PedidosServiceApplication.java
+A	pedidos-service/src/main/java/com/isil/pe/config/InventarioHttpConfig.java
+A	pedidos-service/src/main/java/com/isil/pe/controller/PedidoApiAdvice.java
+A	pedidos-service/src/main/java/com/isil/pe/controller/PedidoApiController.java
+A	pedidos-service/src/main/java/com/isil/pe/controller/dto/CrearPedidoRequest.java
+A	pedidos-service/src/main/java/com/isil/pe/controller/dto/PedidoDto.java
+A	pedidos-service/src/main/java/com/isil/pe/entity/Pedido.java
+A	pedidos-service/src/main/java/com/isil/pe/exception/PedidoException.java
+A	pedidos-service/src/main/java/com/isil/pe/inventario/InventarioClient.java
+A	pedidos-service/src/main/java/com/isil/pe/inventario/InventarioClientException.java
+A	pedidos-service/src/main/java/com/isil/pe/inventario/InventarioNoDisponibleException.java
+A	pedidos-service/src/main/java/com/isil/pe/inventario/InventarioRestClient.java
+A	pedidos-service/src/main/java/com/isil/pe/inventario/dto/ApiError.java
+A	pedidos-service/src/main/java/com/isil/pe/inventario/dto/ProductoInventarioResponse.java
+A	pedidos-service/src/main/java/com/isil/pe/inventario/dto/ReservaStockRequest.java
+A	pedidos-service/src/main/java/com/isil/pe/inventario/dto/ReservaStockResponse.java
+A	pedidos-service/src/main/java/com/isil/pe/repository/PedidoOperacionJdbcRepository.java
+A	pedidos-service/src/main/java/com/isil/pe/repository/PedidoRepository.java
+A	pedidos-service/src/main/java/com/isil/pe/service/PedidoService.java
+A	pedidos-service/src/main/java/com/isil/pe/service/PedidoTransaccionService.java
+A	pedidos-service/src/main/java/com/isil/pe/service/impl/PedidoServiceImpl.java
+A	pedidos-service/src/main/resources/application.properties
+A	pedidos-service/src/test/java/com/isil/pe/PedidosServiceApplicationTests.java
+A	pedidos-web-client/.editorconfig
+A	pedidos-web-client/.gitattributes
+A	pedidos-web-client/.gitignore
+A	pedidos-web-client/.mvn/wrapper/maven-wrapper.properties
+A	pedidos-web-client/README.md
+A	pedidos-web-client/mvnw
+A	pedidos-web-client/mvnw.cmd
+A	pedidos-web-client/pom.xml
+A	pedidos-web-client/postman/ISIL.postman_collection.json
+A	pedidos-web-client/src/main/java/com/isil/edu/pe/spedidos/SistemaPedidosSpringbootApplication.java
+A	pedidos-web-client/src/main/java/com/isil/edu/pe/spedidos/client/inventario/InventarioClient.java
+A	pedidos-web-client/src/main/java/com/isil/edu/pe/spedidos/client/inventario/InventarioClientException.java
+A	pedidos-web-client/src/main/java/com/isil/edu/pe/spedidos/client/inventario/InventarioNoDisponibleException.java
+A	pedidos-web-client/src/main/java/com/isil/edu/pe/spedidos/client/inventario/InventarioRestClient.java
+A	pedidos-web-client/src/main/java/com/isil/edu/pe/spedidos/client/inventario/dto/ApiError.java
+A	pedidos-web-client/src/main/java/com/isil/edu/pe/spedidos/client/inventario/dto/ProductoInventarioResponse.java
+A	pedidos-web-client/src/main/java/com/isil/edu/pe/spedidos/client/reportes/PedidoReporteClient.java
+A	pedidos-web-client/src/main/java/com/isil/edu/pe/spedidos/client/reportes/PedidoReporteNoDisponibleException.java
+A	pedidos-web-client/src/main/java/com/isil/edu/pe/spedidos/client/reportes/PedidoReporteRestClient.java
+A	pedidos-web-client/src/main/java/com/isil/edu/pe/spedidos/client/reportes/dto/PedidoReporteResponse.java
+A	pedidos-web-client/src/main/java/com/isil/edu/pe/spedidos/client/reportes/dto/ProductoVendidoResponse.java
+A	pedidos-web-client/src/main/java/com/isil/edu/pe/spedidos/client/reportes/dto/ResumenPedidosResponse.java
+A	pedidos-web-client/src/main/java/com/isil/edu/pe/spedidos/config/InventarioHttpConfig.java
+A	pedidos-web-client/src/main/java/com/isil/edu/pe/spedidos/config/PedidoReporteHttpConfig.java
+A	pedidos-web-client/src/main/java/com/isil/edu/pe/spedidos/config/PedidosHttpConfig.java
+A	pedidos-web-client/src/main/java/com/isil/edu/pe/spedidos/config/SecurityConfig.java
+A	pedidos-web-client/src/main/java/com/isil/edu/pe/spedidos/controller/HomeController.java
+A	pedidos-web-client/src/main/java/com/isil/edu/pe/spedidos/controller/PedidoController.java
+A	pedidos-web-client/src/main/java/com/isil/edu/pe/spedidos/controller/PedidoReporteWebController.java
+A	pedidos-web-client/src/main/java/com/isil/edu/pe/spedidos/controller/dto/CrearPedidoRequest.java
+A	pedidos-web-client/src/main/java/com/isil/edu/pe/spedidos/controller/dto/PedidoDto.java
+A	pedidos-web-client/src/main/java/com/isil/edu/pe/spedidos/exception/PedidoException.java
+A	pedidos-web-client/src/main/java/com/isil/edu/pe/spedidos/exception/PedidosRemotoException.java
+A	pedidos-web-client/src/main/java/com/isil/edu/pe/spedidos/service/PedidoRemotoService.java
+A	pedidos-web-client/src/main/java/com/isil/edu/pe/spedidos/service/impl/PedidoRemotoServiceImpl.java
+A	pedidos-web-client/src/main/resources/application.properties
+A	pedidos-web-client/src/main/webapp/WEB-INF/views/error.jsp
+A	pedidos-web-client/src/main/webapp/WEB-INF/views/pedidos.jsp
+A	pedidos-web-client/src/main/webapp/WEB-INF/views/reportes-pedidos.jsp
+A	pedidos-web-client/src/main/webapp/assets/css/app.css
+A	pedidos-web-client/src/test/java/com/isil/edu/pe/spedidos/SistemaPedidosSpringbootApplicationTests.java
+A	pedidos-web-client/src/test/java/com/isil/edu/pe/spedidos/controller/PedidoApiControllerTest.java
+A	pedidos-web-client/src/test/java/com/isil/edu/pe/spedidos/controller/PedidoReporteControllerIntegrationTest.java
+A	pedidos-web-client/src/test/java/com/isil/edu/pe/spedidos/controller/PedidoReporteWebControllerTest.java
+A	pedidos-web-client/src/test/java/com/isil/edu/pe/spedidos/controller/PedidoSecurityIntegrationTest.java
+A	pedidos-web-client/src/test/java/com/isil/edu/pe/spedidos/repository/PedidoReporteJdbcRepositoryTest.java
+A	pedidos-web-client/src/test/java/com/isil/edu/pe/spedidos/service/PedidoTransaccionServiceTest.java
+A	pedidos-web-client/src/test/java/com/isil/edu/pe/spedidos/service/impl/PedidoServiceImplTest.java
+A	pedidos-web-client/src/test/resources/application-test.properties
+
+COMMIT 0e07ee24aca3c84cd32d8792b13aa051b953bf41
+AUTOR Roberto Inca Villagomez
+CAMBIO feat(pedidos): revision JDBC transaccional y tres pruebas EI
+PRUEBAS/EVIDENCIAS Surefire Pedidos 3/3; rollback real H2; Newman y SQL final.
+ARCHIVOS
+A	pedidos-service/database/01_ei_revision_pedidos.sql
+M	pedidos-service/src/main/java/com/isil/pe/controller/PedidoApiAdvice.java
+A	pedidos-service/src/main/java/com/isil/pe/controller/PedidoRevisionController.java
+A	pedidos-service/src/main/java/com/isil/pe/controller/dto/CrearRevisionRequest.java
+A	pedidos-service/src/main/java/com/isil/pe/controller/dto/PedidoRevisionDto.java
+A	pedidos-service/src/main/java/com/isil/pe/controller/dto/RevisionCreadaDto.java
+M	pedidos-service/src/main/java/com/isil/pe/entity/Pedido.java
+A	pedidos-service/src/main/java/com/isil/pe/exception/PedidoRevisionException.java
+A	pedidos-service/src/main/java/com/isil/pe/repository/PedidoRevisionJdbcRepository.java
+A	pedidos-service/src/main/java/com/isil/pe/service/PedidoRevisionService.java
+A	pedidos-service/src/test/java/com/isil/pe/service/PedidoRevisionIntegrationTest.java
+A	pedidos-service/src/test/resources/revision-schema.sql
+
+COMMIT 568b34068c85dec3ab05bc1a0c7dc3248db3a8a7
+AUTOR Roberto Inca Villagomez
+CAMBIO feat(reportes): consultas HTTP y estadisticas de revisiones
+PRUEBAS/EVIDENCIAS Surefire Reportes 9/9; consultas y estadisticas; E01-E12 aceptadas.
+ARCHIVOS
+A	pedidos-reportes-service/src/main/java/com/isil/edu/pe/pedidos/reportes/client/PedidosRevisionClient.java
+A	pedidos-reportes-service/src/main/java/com/isil/edu/pe/pedidos/reportes/config/PedidosRevisionHttpConfig.java
+A	pedidos-reportes-service/src/main/java/com/isil/edu/pe/pedidos/reportes/controller/RevisionReporteController.java
+A	pedidos-reportes-service/src/main/java/com/isil/edu/pe/pedidos/reportes/controller/dto/EstadisticasRevisionDto.java
+A	pedidos-reportes-service/src/main/java/com/isil/edu/pe/pedidos/reportes/controller/dto/PedidoRevisionDto.java
+A	pedidos-reportes-service/src/main/java/com/isil/edu/pe/pedidos/reportes/exception/PedidosNoDisponibleException.java
+A	pedidos-reportes-service/src/main/java/com/isil/edu/pe/pedidos/reportes/exception/RevisionReporteAdvice.java
+A	pedidos-reportes-service/src/main/java/com/isil/edu/pe/pedidos/reportes/service/RevisionReporteService.java
+M	pedidos-reportes-service/src/main/resources/application.properties
+M	pedidos-reportes-service/src/test/java/com/isil/edu/pe/pedidos/reportes/PedidosReportesServiceApplicationTests.java
+A	pedidos-reportes-service/src/test/java/com/isil/edu/pe/pedidos/reportes/controller/RevisionReporteContractTest.java
+A	pedidos-reportes-service/src/test/resources/application-test.properties
+
+COMMIT 3375ae37d30816b3114b0bb7eaa51201307c9363
+AUTOR Roberto Inca Villagomez
+CAMBIO feat(gateway): publicar POST de revisiones y verificar rutas
+PRUEBAS/EVIDENCIAS Surefire Gateway 4/4; Newman rutas; 503 y recuperacion.
+ARCHIVOS
+M	api-gateway/src/main/resources/application.yml
+M	api-gateway/src/test/java/com/isil/pe/ApiGatewayApplicationTests.java
+A	api-gateway/src/test/java/com/isil/pe/RevisionRoutesTest.java
+A	api-gateway/src/test/resources/application-test.properties
+
+COMMIT a529f42f3ca27e36484d5de85c7a350b1a8b11f4
+AUTOR Roberto Inca Villagomez
+CAMBIO feat(web): supervision con roles CSRF y Post Redirect Get
+PRUEBAS/EVIDENCIAS Surefire Web 24/24; roles/CSRF/PRG; JSP final aceptada por usuario.
+ARCHIVOS
+A	pedidos-web-client/src/main/java/com/isil/edu/pe/spedidos/client/supervision/EstadisticasRevisionView.java
+A	pedidos-web-client/src/main/java/com/isil/edu/pe/spedidos/client/supervision/PedidoRevisionView.java
+A	pedidos-web-client/src/main/java/com/isil/edu/pe/spedidos/client/supervision/SupervisionClient.java
+A	pedidos-web-client/src/main/java/com/isil/edu/pe/spedidos/client/supervision/SupervisionException.java
+M	pedidos-web-client/src/main/java/com/isil/edu/pe/spedidos/config/PedidosHttpConfig.java
+M	pedidos-web-client/src/main/java/com/isil/edu/pe/spedidos/config/SecurityConfig.java
+A	pedidos-web-client/src/main/java/com/isil/edu/pe/spedidos/controller/SupervisionController.java
+M	pedidos-web-client/src/main/resources/application.properties
+M	pedidos-web-client/src/main/webapp/WEB-INF/views/pedidos.jsp
+M	pedidos-web-client/src/main/webapp/WEB-INF/views/reportes-pedidos.jsp
+A	pedidos-web-client/src/main/webapp/WEB-INF/views/supervision-pedidos.jsp
+M	pedidos-web-client/src/main/webapp/assets/css/app.css
+A	pedidos-web-client/src/test/java/com/isil/edu/pe/spedidos/client/supervision/SupervisionClientTest.java
+A	pedidos-web-client/src/test/java/com/isil/edu/pe/spedidos/controller/SupervisionSecurityTest.java
+
+COMMIT 68ef6e18a89c29fa35407c508b530f36faaadab6
+AUTOR Roberto Inca Villagomez
+CAMBIO test(pedidos): acreditar rollback real de revision en H2
+PRUEBAS/EVIDENCIAS Surefire Pedidos 3/3; rollback real H2; Newman y SQL final.
+ARCHIVOS
+M	pedidos-service/src/test/java/com/isil/pe/service/PedidoRevisionIntegrationTest.java
+
+COMMIT 849a380040239929a768f249d56634e275175798
+AUTOR Roberto Inca Villagomez
+CAMBIO build(ei): scripts portables y coleccion Postman autonoma
+PRUEBAS/EVIDENCIAS Sintaxis PowerShell y 27 aserciones offline; sin repetir funcionales.
+ARCHIVOS
+M	.gitignore
+A	postman/EI-4622.postman_collection.json
+A	postman/EI-local.postman_environment.json
+A	postman/GUIA-EVIDENCIAS-4622.txt
+A	scripts/common-ei.ps1
+A	scripts/configure-ei.ps1
+A	scripts/newman-ei.ps1
+A	scripts/package-ei.ps1
+A	scripts/prepare-ei.ps1
+A	scripts/sql/pedidos-base-ei.sql
+A	scripts/start-ei.ps1
+A	scripts/stop-ei.ps1
+A	scripts/verify-ei.ps1
+
+CIERRE DOCUMENTAL: README.md, evidencias/cierre/*.txt y *.json.
+Ver hash del commit documental en git log --oneline (evita referencia circular).
+E01-E12: aceptadas por el usuario; originales conservados solo localmente.
+Runner 10/10: evidencia visual aceptada, sin exportacion estructurada localizada.

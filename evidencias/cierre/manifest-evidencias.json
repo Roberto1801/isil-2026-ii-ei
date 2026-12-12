@@ -1,0 +1,134 @@
+﻿[
+    {
+        "archivo":  "evidencias/integracion/api-gateway/TEST-com.isil.pe.ApiGatewayApplicationTests.xml",
+        "sha256":  "3F6D70399131925D4DA5EBA2B9BD2D5A15A49DA408138D2E769EA669E140528D"
+    },
+    {
+        "archivo":  "evidencias/integracion/api-gateway/TEST-com.isil.pe.RevisionRoutesTest.xml",
+        "sha256":  "42BABB02A43C43685DF3B29E791771FF1B47AC0C33266E20D063CF1D21321727"
+    },
+    {
+        "archivo":  "evidencias/integracion/pedidos-reportes-service/TEST-com.isil.edu.pe.pedidos.reportes.controller.RevisionReporteContractTest.xml",
+        "sha256":  "9878701DAE5604237B4F5615A99A20579A88C7C36471167340D9387E87B764E6"
+    },
+    {
+        "archivo":  "evidencias/integracion/pedidos-reportes-service/TEST-com.isil.edu.pe.pedidos.reportes.PedidosReportesServiceApplicationTests.xml",
+        "sha256":  "7A2C6185E093CAC2C60975C52C75B0DEB1233A0721324219708A49DA427D4ACE"
+    },
+    {
+        "archivo":  "evidencias/integracion/pedidos-web-client/TEST-com.isil.edu.pe.spedidos.client.supervision.SupervisionClientTest.xml",
+        "sha256":  "1DA147D342E0B223D04AAEB0042433FDBD9DC5D8697A562D13B0773903EB200A"
+    },
+    {
+        "archivo":  "evidencias/integracion/pedidos-web-client/TEST-com.isil.edu.pe.spedidos.controller.PedidoSecurityIntegrationTest.xml",
+        "sha256":  "F2B5EA547AF7C73DAC0772EB91FE3AC8603B1A9F672B90FA8E99AFBAEAADC5F3"
+    },
+    {
+        "archivo":  "evidencias/integracion/pedidos-web-client/TEST-com.isil.edu.pe.spedidos.controller.SupervisionSecurityTest.xml",
+        "sha256":  "4F7D276C029B5E70D8B0A4210579AE71043287908555E6A038314EDC0D3891F1"
+    },
+    {
+        "archivo":  "evidencias/integracion/pedidos-web-client/TEST-com.isil.edu.pe.spedidos.SistemaPedidosSpringbootApplicationTests.xml",
+        "sha256":  "43F11406BFF5C99697CFE85E16F02FB9FC929B5EF3FA8B0BDB9BBD5FEE11FCB5"
+    },
+    {
+        "archivo":  "evidencias/newman/20261212-154214-728-D1/junit.xml",
+        "sha256":  "9F1EC072D5DDFFCB28A4EEA6ED7424E9436CC1E4EE5CAA6D11D8958887CDF878"
+    },
+    {
+        "archivo":  "evidencias/newman/20261212-154214-728-D1/reporte.json",
+        "sha256":  "FBC7E763F837631B1246E050602B23B87197962C89738D0605005D908249DFE6"
+    },
+    {
+        "archivo":  "evidencias/newman/20261212-154330-452-D1/junit.xml",
+        "sha256":  "943111D4448DCD785FBC207ACD2C136E4AE71EA08BF2FAEE00C080DD815E57CC"
+    },
+    {
+        "archivo":  "evidencias/newman/20261212-154330-452-D1/reporte.json",
+        "sha256":  "97439C2992DB1532998BA8DE6C0FB8F7FF0553AAB702EC33364642383CD155EA"
+    },
+    {
+        "archivo":  "evidencias/newman/20261212-154551-167-Principal/junit.xml",
+        "sha256":  "E2A9C8422732EFBB446D1C48A3E36DE99A349F0B43DAED6A043C0CBDDF37459C"
+    },
+    {
+        "archivo":  "evidencias/newman/20261212-154551-167-Principal/reporte.json",
+        "sha256":  "5F9F4A80162CA9540D36F514BDA5EFA91D09C40B83B53A6BD877AA0CE0A47E91"
+    },
+    {
+        "archivo":  "evidencias/newman/20261212-154612-647-D3/junit.xml",
+        "sha256":  "59BDC17995AD1AD60DFB8131B9529668365626A5AC02BB3462DC294A7B81C36E"
+    },
+    {
+        "archivo":  "evidencias/newman/20261212-154612-647-D3/reporte.json",
+        "sha256":  "9F9936F06BBD879819E27348180C0D184799B100EF8F7E797D885AB9AE70DEF9"
+    },
+    {
+        "archivo":  "evidencias/newman/20261212-154628-147-D2/junit.xml",
+        "sha256":  "38A9022FBCAA2A6EB25443876D0A04767981C7A13D577988EFAC1A1C0E022B5B"
+    },
+    {
+        "archivo":  "evidencias/newman/20261212-154628-147-D2/reporte.json",
+        "sha256":  "446516AF509AA3C286F6BC96BFE871AC98E00AF4D0C33BDD2D62602128E59356"
+    },
+    {
+        "archivo":  "evidencias/capturas/E01.png",
+        "sha256":  "4627A4A2557176BC05EE729E42CBDAF5CF3D5B55C1FB62019A58323A41A8AF0D"
+    },
+    {
+        "archivo":  "evidencias/capturas/E02.png",
+        "sha256":  "C18135A417AD9CA6382991319E8387DA7B9A5D684FF86D7DCCCB4BEE6F3C48CD"
+    },
+    {
+        "archivo":  "evidencias/capturas/E03.png",
+        "sha256":  "6C058D176F496019F2B515023D861AFB7B2F401D7B4B1C2B8F2C43BB220B1AD1"
+    },
+    {
+        "archivo":  "evidencias/capturas/E04.png",
+        "sha256":  "903F9DA3B1FBF525A644E42622C2BFA50753C1364FE83CDEBB494BCE0E17D007"
+    },
+    {
+        "archivo":  "evidencias/capturas/E05.png",
+        "sha256":  "48C83345C979F4756C31E9C776B866928B90046DB862BD3C5C33E7F15899E926"
+    },
+    {
+        "archivo":  "evidencias/capturas/E06.png",
+        "sha256":  "E29A0F62C4D8488817BB174D70DEEF475DDD0FAFDC59CF1C4BC8C0CD66FAC6B3"
+    },
+    {
+        "archivo":  "evidencias/capturas/E07.png",
+        "sha256":  "85D95D6EDFBF76F199C615875B30B84144EBC646A8DBB4039364D07FC1813644"
+    },
+    {
+        "archivo":  "evidencias/capturas/E08.png",
+        "sha256":  "B885A29807293CE13334396019146D663DAA59655030DA77D6D52336F7F54017"
+    },
+    {
+        "archivo":  "evidencias/capturas/E09.png",
+        "sha256":  "5223B42C1DFD9170ECB02AAE2FFCFE29DC47C1739E39B56DE293F0213F1CB123"
+    },
+    {
+        "archivo":  "evidencias/capturas/E10.png",
+        "sha256":  "B1503AF88B28215C0FA9206592E3D05C0BE480ADC78AACE7E122584D70C9D2D8"
+    },
+    {
+        "archivo":  "evidencias/capturas/E11.png",
+        "sha256":  "7AD18EAF6BF7617F5BF7D32ED0D1901936355F50053B0670971B7B90C328A114"
+    },
+    {
+        "archivo":  "evidencias/capturas/E12.png",
+        "sha256":  "A7EC82AD8D4F2292C5250951F9E7CA45434D2F5D660D437A93AF663303675934"
+    },
+    {
+        "archivo":  "evidencias/bloque-pedidos/RESULTADO-ROLLBACK-FINAL.txt",
+        "sha256":  "E4FB42C4BCD34200FF3DA04FBA7653382A8453C7126165C3BA24F29BEBCED84B"
+    },
+    {
+        "archivo":  "evidencias/indisponibilidad/20261212-163814/resumen.txt",
+        "sha256":  "5B638AF13A21ACE5CC838AA40B1E26D2EB37E67FFF0FD1F875A5A6850AC015A1"
+    },
+    {
+        "archivo":  "evidencias/bloque-pedidos/maven-05-surefire/com.isil.pe.service.PedidoRevisionIntegrationTest.txt",
+        "sha256":  "0C9932C6FDA2586C1B14319D1D56AED3CFE6F862A2078261C16BF64FBC015A7D"
+    }
+]
