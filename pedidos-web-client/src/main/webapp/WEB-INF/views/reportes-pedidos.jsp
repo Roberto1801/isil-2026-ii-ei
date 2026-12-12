@@ -24,6 +24,8 @@
         </div>
 
         <div class="acciones-cabecera">
+            <c:url var="supervisionUrl" value="/supervision/pedidos"/>
+            <a href="${supervisionUrl}" class="boton-link boton-link-secundario">Supervisar pedidos</a>
             <c:url var="pedidosUrl" value="/pedidos"/>
             <a href="${pedidosUrl}" class="boton-link boton-link-secundario">
                 <span aria-hidden="true">←</span>

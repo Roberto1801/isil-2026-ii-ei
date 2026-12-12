@@ -110,6 +110,8 @@
             </div>
 
             <c:url var="reportePedidosUrl" value="/reportes/pedidos"/>
+            <c:url var="supervisionUrl" value="/supervision/pedidos"/>
+            <a href="${supervisionUrl}" class="boton-link boton-link-secundario">Supervisar pedidos</a>
             <a href="${reportePedidosUrl}" class="boton-link boton-link-primario">
                 <span aria-hidden="true">▦</span>
                 Ver reporte de pedidos
