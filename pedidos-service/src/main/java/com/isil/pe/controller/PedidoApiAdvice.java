@@ -1,6 +1,7 @@
 package com.isil.pe.controller;
 
 import com.isil.pe.exception.PedidoException;
+import com.isil.pe.exception.PedidoRevisionException;
 import com.isil.pe.inventario.InventarioNoDisponibleException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
@@ -9,6 +10,16 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 @RestControllerAdvice
 public class PedidoApiAdvice {
+
+  @ExceptionHandler(PedidoRevisionException.class)
+  ProblemDetail revision(PedidoRevisionException e) {
+    HttpStatus status = switch (e.getMotivo()) {
+      case INVALIDO -> HttpStatus.BAD_REQUEST;
+      case NO_ENCONTRADO -> HttpStatus.NOT_FOUND;
+      case YA_REVISADO -> HttpStatus.CONFLICT;
+    };
+    return ProblemDetail.forStatusAndDetail(status, e.getMessage());
+  }
 
   @ExceptionHandler(PedidoException.class)
   ProblemDetail negocio(PedidoException e) {
