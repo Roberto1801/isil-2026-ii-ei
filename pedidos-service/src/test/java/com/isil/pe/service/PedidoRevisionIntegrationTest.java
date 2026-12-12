@@ -3,9 +3,8 @@ package com.isil.pe.service;
 import com.isil.pe.controller.PedidoApiAdvice;
 import com.isil.pe.controller.PedidoRevisionController;
 import com.isil.pe.entity.Pedido;
-import com.isil.pe.exception.PedidoRevisionException;
 import com.isil.pe.repository.PedidoRevisionJdbcRepository;
-import java.sql.Timestamp;
+import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.util.concurrent.atomic.AtomicBoolean;
 import javax.sql.DataSource;
@@ -15,6 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.ClassPathResource;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
 import org.springframework.jdbc.datasource.init.ResourceDatabasePopulator;
@@ -109,29 +109,37 @@ class PedidoRevisionIntegrationTest {
 
   @Test
   void falloRealDelInsertRevierteUpdate() throws Exception {
-    // Inconsistencia deliberada SOLO en H2 para que falle el INSERT por UNIQUE.
-    jdbc.update("INSERT INTO pedido_revision(pedido_id,observacion,fecha_revision) VALUES(1,'Anterior',CURRENT_TIMESTAMP)");
-    Timestamp original = jdbc.queryForObject("SELECT fecha_revision FROM pedido_revision", Timestamp.class);
+    assertFalse(jdbc.queryForObject("SELECT revisado FROM pedido WHERE id=1", Boolean.class));
+    assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM pedido_revision", Integer.class));
+    // Restriccion temporal SOLO en H2: el pedido parte de un estado consistente.
+    jdbc.execute("ALTER TABLE pedido_revision ADD CONSTRAINT ck_rollback_test CHECK (observacion <> 'Nueva')");
+    try {
     AtomicBoolean updateObservado = new AtomicBoolean();
     doAnswer(invocation -> {
       assertTrue(TransactionSynchronizationManager.isActualTransactionActive());
       assertTrue(jdbc.queryForObject("SELECT revisado FROM pedido WHERE id=1", Boolean.class));
+      assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM pedido_revision", Integer.class));
       updateObservado.set(true);
       return invocation.callRealMethod(); // JDBC real: no se simula la excepcion.
     }).when(repository).insertar(eq(1L), eq("Nueva"), any(LocalDateTime.class));
 
-    var error = assertThrows(PedidoRevisionException.class, () -> service.revisar(1, "Nueva"));
-    assertEquals(PedidoRevisionException.Motivo.YA_REVISADO, error.getMotivo());
+    var error = assertThrows(DataIntegrityViolationException.class, () -> service.revisar(1, "Nueva"));
+    var sqlError = assertInstanceOf(SQLException.class, error.getMostSpecificCause());
+    assertEquals("23513", sqlError.getSQLState(), "H2 debe rechazar el CHECK en el INSERT real");
+    assertTrue(sqlError.getMessage().toLowerCase(java.util.Locale.ROOT).contains("ck_rollback_test"));
     assertTrue(updateObservado.get(), "El UPDATE debe haberse ejecutado antes del INSERT fallido");
     assertFalse(TransactionSynchronizationManager.isActualTransactionActive());
     try (var connection = dataSource.getConnection(); var statement = connection.createStatement();
-         var rows = statement.executeQuery("SELECT revisado FROM pedido WHERE id=1")) {
+         var rows = statement.executeQuery("SELECT revisado, (SELECT COUNT(*) FROM pedido_revision) AS revisiones FROM pedido WHERE id=1")) {
+      assertTrue(connection.getAutoCommit());
       assertTrue(rows.next());
       assertFalse(rows.getBoolean(1), "El UPDATE real debe quedar revertido");
+      assertEquals(0, rows.getInt("revisiones"), "No debe quedar ninguna revision tras el rollback");
+      assertFalse(rows.next());
     }
-    assertEquals(1, jdbc.queryForObject("SELECT COUNT(*) FROM pedido_revision", Integer.class));
-    assertEquals("Anterior", jdbc.queryForObject("SELECT observacion FROM pedido_revision", String.class));
-    assertEquals(original, jdbc.queryForObject("SELECT fecha_revision FROM pedido_revision", Timestamp.class));
+    } finally {
+      jdbc.execute("ALTER TABLE pedido_revision DROP CONSTRAINT ck_rollback_test");
+    }
   }
 
   @Test
