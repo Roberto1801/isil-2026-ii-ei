@@ -14,6 +14,11 @@ spring:
       server:
         webmvc:
           routes:
+            - id: pedidos-revisiones
+              uri: lb://pedidos-service
+              predicates:
+                - Path=/api/v1/pedidos/{id}/revisiones
+                - Method=POST
             - id: pedidos
               uri: lb://pedidos-service
               predicates:
