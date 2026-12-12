@@ -1,0 +1,34 @@
+# Entregables originales y artefactos generados
+*.zip
+**/target/
+**/bin/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+# Configuracion privada y herramientas temporales
+.local-tools/
+.env
+.env.*
+!.env.example
+**/config/database.properties
+**/application-local.*
+**/application-secrets.*
+**/settings.xml
+*.local.properties
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+**/secrets/
+**/credentials*
+.aws/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+# La evidencia de esta evaluacion se conserva explicitamente
+!evidencias/**/*.log
