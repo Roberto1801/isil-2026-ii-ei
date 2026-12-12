@@ -1,0 +1,415 @@
+{
+  "info": {
+    "name": "EI NRC 4622 - Integracion",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Ejecutar D1 y capturar arquitectura antes de ejecutar SOLO carpeta Principal. D2 y D3 se ejecutan aparte. Cada pasada crea pedidos nuevos; no elimina datos. Repetir D1 antes de cada pasada. Sin escrituras concurrentes durante comparacion de estadisticas."
+  },
+  "item": [
+    {
+      "name": "Principal - ejecutar en orden",
+      "item": [
+        {
+          "name": "01 Registrar pedido A",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseGateway}}/api/v1/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente\": \"EI {{eiRun}} A\",\n  \"productoCodigo\": \"{{productoCodigo}}\",\n  \"cantidad\": 1\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "pm.environment.set(\"eiRun\",new Date().toISOString()+\"-\"+pm.variables.replaceIn(\"{{$guid}}\"));",
+                  "pm.environment.unset(\"pedidoA\");pm.environment.unset(\"pedidoB\");",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Pedido A persistido\",()=> {pm.expect(data.id).to.be.above(0);pm.expect(data.cantidad).to.eql(1);pm.expect(data.productoCodigo).to.eql(pm.environment.get(\"productoCodigo\"));pm.expect(data.total).to.eql(data.precioUnitario);});",
+                  "pm.environment.set(\"pedidoA\",String(data.id));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 Registrar pedido B",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseGateway}}/api/v1/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente\": \"EI {{eiRun}} B\",\n  \"productoCodigo\": \"{{productoCodigo}}\",\n  \"cantidad\": 2\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Pedido B independiente\",()=>{pm.expect(String(data.id)).not.to.eql(pm.environment.get(\"pedidoA\"));pm.expect(data.cantidad).to.eql(2);pm.expect(data.total).to.eql(data.precioUnitario*2);});pm.environment.set(\"pedidoB\",String(data.id));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 Revision valida A",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseGateway}}/api/v1/pedidos/{{pedidoA}}/revisiones",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"observacion\": \"Conforme\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"DTO y revision confirmada\",()=>{[\"pedidoId\",\"revisado\",\"observacion\",\"fechaRevision\"].forEach(f=>pm.expect(data).to.have.property(f));pm.expect(String(data.pedidoId)).to.eql(pm.environment.get(\"pedidoA\"));pm.expect(data.revisado).to.eql(true);pm.expect(data.observacion).to.eql(\"Conforme\");pm.expect(data.fechaRevision).to.be.a(\"string\").and.not.empty;});pm.environment.set(\"fechaRevisionA\",data.fechaRevision);",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "04 Revision duplicada A",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseGateway}}/api/v1/pedidos/{{pedidoA}}/revisiones",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"observacion\": \"No debe sobrescribir\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"ProblemDetail 409\",()=>pm.expect(data.status).to.eql(409));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "05 Observacion vacia B",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseGateway}}/api/v1/pedidos/{{pedidoB}}/revisiones",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"observacion\": \"   \"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Validacion\",()=>pm.expect(data.status).to.eql(400));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "06 Pedido inexistente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseGateway}}/api/v1/pedidos/{{pedidoInexistente}}/revisiones",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"observacion\": \"Conforme\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"No encontrado\",()=>pm.expect(data.status).to.eql(404));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "07 Filtro invalido",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseGateway}}/api/v1/reportes/revisiones?estado=INVALIDO"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Estado rechazado\",()=>pm.expect(data.status).to.eql(400));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "08 Pendientes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseGateway}}/api/v1/reportes/revisiones?estado=PENDIENTE"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Pendientes, nulos y B sin revision\",()=>{pm.expect(data).to.be.an(\"array\");const fields = [\"pedidoId\",\"cliente\",\"productoCodigo\",\"total\",\"revisado\",\"observacion\",\"fechaRevision\"]; data.forEach(p => { fields.forEach(f => pm.expect(p).to.have.property(f)); pm.expect(p.pedidoId).to.be.above(0); pm.expect(p.revisado).to.be.a(\"boolean\"); }); data.forEach(p=>{pm.expect(p.revisado).to.eql(false);pm.expect(p.observacion).to.eql(null);pm.expect(p.fechaRevision).to.eql(null);});pm.expect(data.some(p=>String(p.pedidoId)===pm.environment.get(\"pedidoB\"))).to.eql(true);});",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "09 Revisados",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseGateway}}/api/v1/reportes/revisiones?estado=REVISADO"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Revisados y revision A no sobrescrita\",()=>{pm.expect(data).to.be.an(\"array\");const fields = [\"pedidoId\",\"cliente\",\"productoCodigo\",\"total\",\"revisado\",\"observacion\",\"fechaRevision\"]; data.forEach(p => { fields.forEach(f => pm.expect(p).to.have.property(f)); pm.expect(p.pedidoId).to.be.above(0); pm.expect(p.revisado).to.be.a(\"boolean\"); }); data.forEach(p=>pm.expect(p.revisado).to.eql(true));const a=data.find(p=>String(p.pedidoId)===pm.environment.get(\"pedidoA\"));pm.expect(a).not.to.eql(undefined);pm.expect(a.observacion).to.eql(\"Conforme\");pm.expect(a.fechaRevision).to.eql(pm.environment.get(\"fechaRevisionA\"));});",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "10 Todos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseGateway}}/api/v1/reportes/revisiones"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"DTO y ambos pedidos\",()=>{pm.expect(data).to.be.an(\"array\");const fields = [\"pedidoId\",\"cliente\",\"productoCodigo\",\"total\",\"revisado\",\"observacion\",\"fechaRevision\"]; data.forEach(p => { fields.forEach(f => pm.expect(p).to.have.property(f)); pm.expect(p.pedidoId).to.be.above(0); pm.expect(p.revisado).to.be.a(\"boolean\"); }); [\"pedidoA\",\"pedidoB\"].forEach(k=>pm.expect(data.some(p=>String(p.pedidoId)===pm.environment.get(k))).to.eql(true));});pm.environment.set(\"totalConsulta\",String(data.length));pm.environment.set(\"revisadosConsulta\",String(data.filter(p=>p.revisado).length));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "11 Estadisticas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseGateway}}/api/v1/reportes/estadisticas/revisiones"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Estadisticas coherentes con consulta sin filtro\",()=>{[\"totalPedidos\",\"totalRevisados\",\"totalPendientes\",\"porcentajeRevisado\"].forEach(f=>pm.expect(data).to.have.property(f));pm.expect(data.totalPedidos).to.eql(Number(pm.environment.get(\"totalConsulta\")));pm.expect(data.totalRevisados).to.eql(Number(pm.environment.get(\"revisadosConsulta\")));pm.expect(data.totalRevisados+data.totalPendientes).to.eql(data.totalPedidos);const pct=data.totalPedidos===0?0:100*data.totalRevisados/data.totalPedidos;pm.expect(data.porcentajeRevisado).to.be.closeTo(pct,0.011);pm.expect(data.totalPendientes).to.be.at.least(1);});",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Diagnosticos - NO incluir en corrida principal",
+      "item": [
+        {
+          "name": "D1 Registrar stock inicial ANTES de principal",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseGateway}}/api/v1/inventario/productos/codigo/{{productoCodigo}}/stock"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Stock suficiente\",()=>pm.expect(data.stock).to.be.at.least(3));pm.environment.set(\"stockInicial\",String(data.stock));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "D2 Stock final DESPUES de principal",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseGateway}}/api/v1/inventario/productos/codigo/{{productoCodigo}}/stock"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Solo los registros reservan 3 unidades\",()=>{pm.expect(pm.environment.get(\"stockInicial\")).not.to.eql(undefined);pm.expect(data.stock).to.eql(Number(pm.environment.get(\"stockInicial\"))-3);});",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "D3 Reserva interna no publicada",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseGateway}}/api/v1/inventario/productos/codigo/{{productoCodigo}}/reservas",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

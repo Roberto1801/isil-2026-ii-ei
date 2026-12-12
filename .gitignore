@@ -32,3 +32,14 @@
 Thumbs.db
 # La evidencia de esta evaluacion se conserva explicitamente
 !evidencias/**/*.log
+# Exclusiones de publicacion: originales conservados solo localmente
+node_modules/
+.postman/
+postman/collections/
+pedidos-web-client/postman/ISIL/
+evidencias/**
+!evidencias/cierre/
+!evidencias/cierre/*.txt
+!evidencias/cierre/*.json
+*.clixml
+postman/*/

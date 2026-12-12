@@ -1,0 +1,84 @@
+EI NRC 4622 - orden de evidencias (coleccion NO ejecutada)
+
+E01, E02 y E03 aceptadas: conservarlas. No repetir la carpeta Principal
+completa si ya existen A/B. No usar Runner sobre toda la coleccion.
+
+Variables del entorno EI local sin secretos:
+baseGateway=http://localhost:18080; productoCodigo=EI-4622-TEST;
+pedidoInexistente=9223372036854775807 (verificar ausencia en MySQL).
+El ID 4 corresponde al producto, NO al pedido.
+D1 guarda stockInicial. 01 genera eiRun y guarda pedidoA; tambien borra
+pedidoA/pedidoB anteriores. 02 guarda pedidoB. 03 guarda fechaRevisionA.
+10 guarda totalConsulta y revisadosConsulta para 11.
+
+ORDEN MANUAL, una sola vez, detenerse ante resultados inesperados:
+1. D1: GET stock publico, 200, stockInicial=100.
+2. 01 Registrar pedido A: cantidad 1, 201, precioUnitario=25, total=25.
+   Anotar ID A y eiRun; comprobar fila MySQL y stock SQL Server=99.
+3. 02 Registrar pedido B: cantidad 2, 201, precioUnitario=25, total=50.
+   Anotar ID B; MySQL: A/B pendientes sin revisiones; stock=97.
+4. 03 Revision valida A: 201, revisado=true, observacion=Conforme,
+   fechaRevision no nula. MySQL: A=true y exactamente una revision.
+5. 04 Revision duplicada A: 409, sin sobrescribir observacion ni fecha.
+6. 05 Observacion vacia B: 400; B sigue pendiente sin revision.
+7. 06 Pedido inexistente: 404. 07 Filtro invalido: 400.
+8. 08 Pendientes: 200, incluye B=false, observacion/fecha nulas.
+9. 09 Revisados: 200, incluye A=true, Conforme y fechaRevisionA intacta.
+10. 10 Todos: 200, incluye A/B. 11 Estadisticas: 200; revisados+pendientes
+    =total; porcentaje=100*revisados/total (0 si total=0), tolerancia 0.011.
+    No asumir 50%: los pedidos anteriores tambien cuentan. Evitar escrituras
+    concurrentes entre 10 y 11.
+11. D3 Reserva interna no publicada: POST por Gateway con {}, 404.
+12. D2 Stock final: 200, 97 (=stockInicial-3), incluso despues de D3.
+13. Capturar SELECT finales MySQL/SQL Server y JSP de supervision en
+    http://localhost:8081/sistema-pedidos/supervision/pedidos
+    usando la sesion autorizada: A revisado/Conforme, B pendiente y resumen.
+    Solo consultar, no pulsar Revisar ni registrar pedidos desde JSP.
+
+Si se pierde una respuesta de 01/02, NO reenviar: buscar por cliente
+'EI <eiRun> A/B' en MySQL y recuperar IDs antes de continuar. Guardar el
+entorno con pedidoA, pedidoB, eiRun y fechaRevisionA. Si A ya fue revisado,
+recuperar su fecha y usar consultas/SQL; repetir 03 produciria 409.
+
+COBERTURA ESTATICA (no equivale a ejecucion aprobada):
+C1 parcial en Postman: 01/02 validan 201 y DTO; D1/D2 diferencia de stock.
+   La etiqueta 'persistido' del test NO demuestra MySQL. Complementar SQL.
+C2 parcial: 03 y 09 prueban contrato/consulta de reportes. Registro unico
+   requiere SELECT MySQL; JSP requiere captura autenticada de navegador.
+C3: 04 espera 409; 09 verifica observacion y fecha originales.
+C4: 05/06/07 verifican 400/404/400, respectivamente.
+C5: 08/09/10/11 verifican filtros, totales y porcentaje global.
+C6 fuera de Postman: falloRealDelInsertRevierteUpdate, H2 en memoria.
+   CHECK temporal rechaza INSERT real (SQLState 23513), spy observa
+   revisado=true dentro de la transaccion; conexion nueva tras rollback
+   observa revisado=false y COUNT(*)=0. No provocar fallos en bases reales.
+C7 parcial: D1/D2 stock publico y D3 reserva no publicada. La coleccion
+   NO contiene Eureka ni los cinco Health. Reutilizar E01-E03 donde apliquen;
+   si falta captura, consultas GET manuales (sin crear pedidos):
+   Eureka: http://localhost:8761/eureka/apps (Accept: application/json),
+   200, API-GATEWAY/PEDIDOS-SERVICE/PEDIDOS-REPORTES-SERVICE en UP.
+   Cinco Actuator Health: 200 y status=UP:
+   http://localhost:8761/actuator/health
+   http://localhost:18080/actuator/health
+   http://localhost:8085/actuator/health
+   http://localhost:8083/pedidos-reportes-service/actuator/health
+   http://localhost:8081/sistema-pedidos/actuator/health (sesion autenticada).
+   Inventario es WildFly; su stock publico completa la comprobacion de los
+   seis servicios. Gateway se acredita tambien con las rutas usadas arriba.
+
+SQL SOLO LECTURA, reemplazar <A>/<B> por los IDs capturados:
+MySQL:
+SELECT id,cliente,producto_codigo,cantidad,precio_unitario,total,revisado
+FROM pedido WHERE id IN (<A>,<B>);
+SELECT p.id,p.revisado,COUNT(r.id) AS revisiones
+FROM pedido p LEFT JOIN pedido_revision r ON r.pedido_id=p.id
+WHERE p.id IN (<A>,<B>) GROUP BY p.id,p.revisado;
+SELECT pedido_id,observacion,fecha_revision FROM pedido_revision
+WHERE pedido_id IN (<A>,<B>);
+SELECT COUNT(*) FROM pedido WHERE id=9223372036854775807;
+SQL Server:
+SELECT id,codigo,precio,stock FROM producto_inventario
+WHERE id=4 AND codigo='EI-4622-TEST';
+Final: A cantidad 1/total 25/revisado true/1 revision Conforme;
+B cantidad 2/total 50/revisado false/0 revisiones; producto precio 25/stock 97.
+No exportar credenciales, cookies ni cabeceras de autenticacion en capturas.
