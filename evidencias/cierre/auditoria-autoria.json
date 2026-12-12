@@ -1,0 +1,15 @@
+{
+  "publicRefs": [
+    "main",
+    "feature/ei-inca-villagomez"
+  ],
+  "commits": 8,
+  "uniqueBlobs": 203,
+  "privateEmailOccurrences": 0,
+  "prohibitedPaths": 0,
+  "secretPatterns": 0,
+  "limits": "Busqueda exacta de correos sustituidos y patrones de claves/tokens; no garantiza ausencia absoluta de secretos.",
+  "preserved": "Arboles, nombres, fechas, mensajes y orden de los ocho commits originales identicos.",
+  "backup": "Bundle privado verificado en .local-tools, excluido de Git y sin refs de respaldo publicables.",
+  "origin": "https://github.com/Roberto1801/isil-2026-ii-ei.git"
+}

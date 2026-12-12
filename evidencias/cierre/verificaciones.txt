@@ -7,19 +7,19 @@
   archivadas, evaluadas con Node vm y adaptador de assertions. Sin HTTP.
 - Portabilidad: PATH o EI_MAVEN/EI_JAVA/EI_MYSQL; JAVA_HOME alternativo.
   Cache Maven predeterminada; sin ruta de usuario fija. No se ensayo otro equipo.
-- Rama: feature/ei-inca-villagomez. Base: 468834974313cf6bbbfc291cdca18ddf9c9e7ea3.
+- Rama: feature/ei-inca-villagomez. Base: bfafdb8fee6a051b030ee3b18c4e1142373c62c7.
 - git fsck --full --no-reflogs: sin incidencias ni objetos colgantes reportados.
 - Historial: cinco commits, 182 blobs unicos revisados inicialmente. Sin patrones
   de tokens/claves privadas ni archivos prohibidos en contenidos historicos.
-  Correo personal en metadatos de autoria: BLOQUEO para publicacion hasta resolver.
+  Correos personales de autoria sustituidos por noreply; respaldo privado conservado.
 - Archivos privados locales conservados, excluidos: DPAPI, secretos, ZIP, target,
   node_modules, Postman Cloud, reportes crudos y capturas. No publicar con git add -f.
 - GitHub CLI: no disponible en PATH ni rutas habituales. No es posible verificar
   una sesion gh sin instalarlo; no equivale a afirmar que no exista login web.
-- No remote configurado. Repositorio publico objetivo: isil-2026-ii-ei.
+- Origin verificado: https://github.com/Roberto1801/isil-2026-ii-ei.git. Repositorio publico objetivo: isil-2026-ii-ei.
 - Publicacion no ejecutada. PA4 intacta. Sin Maven/Newman ni pedidos nuevos.
 - Cifras historicas: Maven 40/40 (34 nuevas), Newman Principal 22/22;
   Runner 10/10 en cinco consultas segun evidencia aceptada por usuario.
 - Indisponibilidad 503 y recuperacion verificadas; captura JSP de caida no obtenida.
 Conteo verificado: XML integracion=37; TXT Surefire rollback final=3; total=40. Nuevas: 3 Pedidos + 8 Reportes + 3 Gateway + 20 Web =34.
-Historial despues de commits tecnicos: 7 commits y 196 blobs, sin hallazgos de contenido en patrones aplicados; autoria personal permanece.
+Historial despues de commits tecnicos: 7 commits y 196 blobs, sin hallazgos de contenido en patrones aplicados; autoria saneada posteriormente; ver auditoria-autoria.json.

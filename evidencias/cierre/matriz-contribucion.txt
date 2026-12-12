@@ -2,7 +2,7 @@ MATRIZ INDIVIDUAL - EI NRC 4622
 Atribucion: autor registrado en Git (no mide trabajo humano frente a asistencia).
 No se asignan contribuciones a otras personas sin evidencia.
 
-COMMIT 468834974313cf6bbbfc291cdca18ddf9c9e7ea3
+COMMIT bfafdb8fee6a051b030ee3b18c4e1142373c62c7
 AUTOR Roberto Inca Villagomez
 CAMBIO chore: base oficial EI saneada (NRC 4622)
 PRUEBAS/EVIDENCIAS Base oficial saneada; sin autoria individual inferida del codigo base.
@@ -165,7 +165,7 @@ A	pedidos-web-client/src/test/java/com/isil/edu/pe/spedidos/service/PedidoTransa
 A	pedidos-web-client/src/test/java/com/isil/edu/pe/spedidos/service/impl/PedidoServiceImplTest.java
 A	pedidos-web-client/src/test/resources/application-test.properties
 
-COMMIT 0e07ee24aca3c84cd32d8792b13aa051b953bf41
+COMMIT cd89cddecd90b634f452c1ec6b8e51112a1497f2
 AUTOR Roberto Inca Villagomez
 CAMBIO feat(pedidos): revision JDBC transaccional y tres pruebas EI
 PRUEBAS/EVIDENCIAS Surefire Pedidos 3/3; rollback real H2; Newman y SQL final.
@@ -183,7 +183,7 @@ A	pedidos-service/src/main/java/com/isil/pe/service/PedidoRevisionService.java
 A	pedidos-service/src/test/java/com/isil/pe/service/PedidoRevisionIntegrationTest.java
 A	pedidos-service/src/test/resources/revision-schema.sql
 
-COMMIT 568b34068c85dec3ab05bc1a0c7dc3248db3a8a7
+COMMIT a207007b696fdfd6927a0bae0c0ffacfa7b0161e
 AUTOR Roberto Inca Villagomez
 CAMBIO feat(reportes): consultas HTTP y estadisticas de revisiones
 PRUEBAS/EVIDENCIAS Surefire Reportes 9/9; consultas y estadisticas; E01-E12 aceptadas.
@@ -201,7 +201,7 @@ M	pedidos-reportes-service/src/test/java/com/isil/edu/pe/pedidos/reportes/Pedido
 A	pedidos-reportes-service/src/test/java/com/isil/edu/pe/pedidos/reportes/controller/RevisionReporteContractTest.java
 A	pedidos-reportes-service/src/test/resources/application-test.properties
 
-COMMIT 3375ae37d30816b3114b0bb7eaa51201307c9363
+COMMIT 282b0a3f77685d3aa2828118854dc3ad0c7835e4
 AUTOR Roberto Inca Villagomez
 CAMBIO feat(gateway): publicar POST de revisiones y verificar rutas
 PRUEBAS/EVIDENCIAS Surefire Gateway 4/4; Newman rutas; 503 y recuperacion.
@@ -211,7 +211,7 @@ M	api-gateway/src/test/java/com/isil/pe/ApiGatewayApplicationTests.java
 A	api-gateway/src/test/java/com/isil/pe/RevisionRoutesTest.java
 A	api-gateway/src/test/resources/application-test.properties
 
-COMMIT a529f42f3ca27e36484d5de85c7a350b1a8b11f4
+COMMIT 72381d38b2b5482284f94efd068f0e4e07bbad64
 AUTOR Roberto Inca Villagomez
 CAMBIO feat(web): supervision con roles CSRF y Post Redirect Get
 PRUEBAS/EVIDENCIAS Surefire Web 24/24; roles/CSRF/PRG; JSP final aceptada por usuario.
@@ -231,14 +231,14 @@ M	pedidos-web-client/src/main/webapp/assets/css/app.css
 A	pedidos-web-client/src/test/java/com/isil/edu/pe/spedidos/client/supervision/SupervisionClientTest.java
 A	pedidos-web-client/src/test/java/com/isil/edu/pe/spedidos/controller/SupervisionSecurityTest.java
 
-COMMIT 68ef6e18a89c29fa35407c508b530f36faaadab6
+COMMIT b0ec5b617e585f421b89f7cd6f247d0fe54f1c9b
 AUTOR Roberto Inca Villagomez
 CAMBIO test(pedidos): acreditar rollback real de revision en H2
 PRUEBAS/EVIDENCIAS Surefire Pedidos 3/3; rollback real H2; Newman y SQL final.
 ARCHIVOS
 M	pedidos-service/src/test/java/com/isil/pe/service/PedidoRevisionIntegrationTest.java
 
-COMMIT 849a380040239929a768f249d56634e275175798
+COMMIT a05452a4260bb0b0c8b7b94ac57684833fe64000
 AUTOR Roberto Inca Villagomez
 CAMBIO build(ei): scripts portables y coleccion Postman autonoma
 PRUEBAS/EVIDENCIAS Sintaxis PowerShell y 27 aserciones offline; sin repetir funcionales.

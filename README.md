@@ -1,6 +1,6 @@
 ﻿# Evaluación Integral NRC 4622
 
-Integración de pedidos, inventario y supervisión. Rama de trabajo: `feature/ei-inca-villagomez`. Base oficial saneada: `468834974313cf6bbbfc291cdca18ddf9c9e7ea3`. No incluye PA4.
+Integración de pedidos, inventario y supervisión. Rama de trabajo: `feature/ei-inca-villagomez`. Base oficial saneada: `bfafdb8fee6a051b030ee3b18c4e1142373c62c7`. No incluye PA4.
 
 ## Arquitectura
 
@@ -82,7 +82,7 @@ Scripts orientados a Windows; SQL Server integrado y DPAPI no son portables a Li
 
 Reportes crudos, capturas, ZIP originales, target, node_modules, archivos DPAPI, configuración privada y metadatos Postman Cloud permanecen locales e ignorados. Los resúmenes de cierre son publicables tras revisión. La auditoría por patrones no garantiza ausencia absoluta de secretos.
 
-Publicación **NO ejecutada**. Repositorio objetivo independiente: `isil-2026-ii-ei`. Antes de publicar: resolver correo personal de autor/committer en el historial existente y fijar identidad pública para los commits locales; instalar/autenticar GitHub CLI (no disponible en PATH ni ubicaciones habituales). No existe remote configurado. Comandos futuros, solo tras autorización y saneamiento:
+Publicación **NO ejecutada**. Repositorio objetivo independiente: `isil-2026-ii-ei`. Autoría saneada con correo noreply; ocho commits conservan árboles, nombres, fechas y mensajes. Respaldo privado fuera de refs. Antes de publicar: instalar/autenticar GitHub CLI (no disponible en PATH ni ubicaciones habituales). Origin verificado: https://github.com/Roberto1801/isil-2026-ii-ei.git. Comandos futuros, solo tras autorización y saneamiento:
 
 ```powershell
 gh auth login
